@@ -1,7 +1,7 @@
 const scope = self.registration.scope;
 const cachePrefix = 'keep-shift:' + scope + ':';
 // Increment this version when the precached files change.
-const cacheName = cachePrefix + '3';
+const cacheName = cachePrefix + '4';
 const absolute = path => new URL(path, scope).href;
 const pages = new Map([
   [new URL(scope).pathname, absolute('./')],

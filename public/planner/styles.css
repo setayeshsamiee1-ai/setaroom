@@ -57,7 +57,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .skip:focus { transform: none; }
 .topbar { background: var(--card); border-bottom: 1px solid var(--line); }
 .topbar-inner { height: 70px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-.brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; direction: ltr; }
+.brand { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; direction: ltr; }
 .brand-group { display: flex; align-items: center; gap: 18px; }
 .brand-description { border-inline-start: 1px solid var(--line); padding-inline-start: 18px; font-size: 13px; color: var(--muted); }
 .wordmark {
@@ -65,25 +65,36 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   white-space: nowrap;
   color: var(--ink);
   font-family: "Setaroom Wordmark", Georgia, serif;
-  font-size: clamp(29px, 3.2vw, 37px);
+  font-size: clamp(32px, 3.6vw, 44px);
   font-weight: 650;
   font-style: italic;
   line-height: 1.08;
   letter-spacing: -.045em;
 }
-.wordmark-room { color: var(--accent); }
-.wordmark-pair { position: relative; display: inline-block; }
-.wordmark-pair::before {
+.wordmark-pair {
+  position: relative;
+  display: inline-block;
+  width: 1.05em;
+  margin-inline: -.015em -.035em;
+  color: transparent;
+}
+.wordmark-pair::before, .wordmark-pair::after {
   content: "";
   position: absolute;
-  inset: .15em auto auto 55%;
-  width: .23em;
-  height: .23em;
-  border-top: 1.5px solid currentColor;
-  border-left: 1.5px solid currentColor;
-  border-radius: 2px 0 0;
-  transform: translateX(-50%) rotate(45deg);
+  box-sizing: border-box;
+  bottom: .18em;
+  width: .58em;
+  height: .57em;
+  border: .09em solid var(--accent);
+  border-radius: 58% 58% 44% 44%;
+  transform: skewX(-12deg);
   pointer-events: none;
+}
+.wordmark-pair::before { left: .01em; }
+.wordmark-pair::after { right: 0; height: .65em; }
+@media (forced-colors: active) {
+  .wordmark-pair { width: auto; margin: 0; color: inherit; }
+  .wordmark-pair::before, .wordmark-pair::after { display: none; }
 }
 .top-actions { display: flex; align-items: center; gap: 10px; }
 .button, .text-button, .icon-button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
@@ -377,9 +388,6 @@ dialog::backdrop { background: #302019a1; }
   .top-actions .button { font-size: 11px; padding-inline: 7px; }
   .top-actions .button [data-icon] { display: none; }
   .locale-trigger { gap: 6px; padding-inline: 8px; min-height: 44px; }
-  .brand { gap: 7px; }
-  .brand img { width: 31px; height: 31px; }
-  .brand .wordmark { font-size: 26px; }
   .alignment { grid-template-columns: 1fr; }
   #alignment-map { width: 100px; grid-row: 1; }
 }
@@ -419,7 +427,6 @@ dialog::backdrop { background: #302019a1; }
     --accent-soft: #f4e3d8;
   }
   .topbar { background: var(--paper); }
-  .brand img { border-radius: 10px; }
   .intro {
     margin-block: clamp(16px, 2.5vw, 36px) clamp(28px, 4vw, 56px);
     border-radius: 28px;
