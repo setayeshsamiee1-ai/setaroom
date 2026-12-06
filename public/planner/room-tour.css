@@ -1,0 +1,28 @@
+.design-tour { display: flex; align-items: center; flex-wrap: wrap; gap: .45rem 1rem; margin-block: .8rem 1.2rem; }
+.media-switch { flex-wrap: wrap; align-items: center; }
+.media-switch #sample-tour { min-height: 44px; color: var(--accent); text-decoration: underline; text-underline-offset: .2em; }
+.design-tour [data-tour] { min-height: 44px; }
+.room-tour [data-close] { width: 44px; min-height: 44px; padding: 0; font-size: 24px; line-height: 1; flex: none; }
+.room-tour { --shot-ratio: 1.5; width: min(1060px, calc(100vw - 24px), max(300px, calc(65dvh * var(--shot-ratio)))); max-height: 96dvh; padding: 0; overscroll-behavior: contain; }
+.room-tour header, .tour-controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .45rem 1rem; padding: .6rem 1rem; }
+.room-tour h2 { margin: 0; font-size: clamp(1.05rem,2.4vw,1.45rem); }
+.tour-stage { position: relative; overflow: hidden; width: 100%; aspect-ratio: var(--shot-ratio); max-height: 65dvh; touch-action: none; user-select: none; direction: ltr; background: #241e19; }
+.tour-stage:focus-visible { outline: 3px solid var(--ink); outline-offset: -3px; }
+.tour-photo, .tour-world { position: absolute; left: 50%; top: 50%; }
+.tour-photo { display: block; max-width: none; pointer-events: none; transform: translate(-50%,-50%); }
+.tour-world { width: 0; height: 0; transform-style: preserve-3d; pointer-events: none; }
+.tour-face { position: absolute; width: 1000.5px; height: 1000.5px; transform-origin: 0 0; backface-visibility: hidden; background-size: 300% 200%; background-repeat: no-repeat; }
+.tour-modes, .tour-lens { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
+.tour-controls button { min-height: 44px; min-width: 44px; padding: .4rem .8rem; color: var(--ink); border-radius: 8px; border: 1px solid var(--line); background: var(--card); font: inherit; cursor: pointer; }
+.tour-modes button[aria-pressed=true] { background: var(--accent); border-color: var(--accent); color: white; }
+.room-tour footer { padding: 0 1rem .7rem; font-size: .86rem; color: var(--muted); }
+.room-tour footer p { margin: 0; }
+.room-tour .tour-status:not(:empty) { margin-block-start: .5rem; color: var(--ink); }
+.room-tour [hidden] { display: none; }
+.room-tour .sr-only { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+@media (max-width: 560px) {
+  .room-tour { width: calc(100vw - 12px); }
+  .tour-controls, .room-tour header { padding: .5rem; }
+  .tour-controls button { padding-inline: .5rem; font-size: .86rem; }
+  .room-tour footer { padding-inline: .6rem; }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "keep-and-shift",
+  "main": "cloudflare-worker.js",
+  "compatibility_date": "2026-11-30",
+  "workers_dev": true,
+  "preview_urls": false,
+  "secrets": { "required": [] },
+  "assets": {
+    "directory": "./public/planner",
+    "run_worker_first": ["/api/*"]
+  },
+  "ai": { "binding": "AI" },
+  "ratelimits": [
+    { "name": "IMAGE_RATE_LIMIT", "namespace_id": "341787", "simple": { "limit": 8, "period": 60 } }
+  ]
+}

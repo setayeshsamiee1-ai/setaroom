@@ -1,0 +1,12 @@
+{
+  "name": "room-layout-studio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.9.0" },
+  "scripts": {
+    "test": "node --test tests/worker.test.js && python tests/planner_browser.py",
+    "start": "node --env-file-if-exists=.env server.js",
+    "dev": "node --watch --env-file-if-exists=.env server.js"
+  }
+}

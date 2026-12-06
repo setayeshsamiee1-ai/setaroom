@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Find a better bedroom layout with the furniture you already own. Compare measured floor plans and preview placements on your own photos.">
+  <meta name="theme-color" content="#fffaf3">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <title>setaroom — Bedroom planner</title>
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/app-icon-180.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="room-tour.css">
+  <script defer src="install-app.js"></script>
+  <script defer src="layout.js"></script>
+  <script defer src="planner-runtime.js"></script>
+  <script defer src="translations.js"></script>
+  <script defer src="photo-design.js"></script>
+  <script defer src="tour-model.js"></script>
+  <script defer src="room-tour.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#workspace" data-t="skip">Skip to planner</a>
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <div class="brand-group"><a class="brand" href="./index.html" lang="en" aria-label="setaroom">
+        <img src="assets/mark.svg" width="36" height="36" alt="">
+        <span class="wordmark">seta<span class="wordmark-room">r<span class="wordmark-pair">oo</span>m</span></span>
+      </a><span class="brand-description" data-t="planner">Bedroom planner</span></div>
+      <div class="top-actions">
+        <button id="sample-button" class="button button-quiet" type="button" disabled><span data-icon="reset"></span><span data-t="example">View example</span></button>
+        <div class="locale">
+          <button type="button" class="locale-trigger" id="language" aria-expanded="false" aria-controls="language-options" disabled>
+            <span data-icon="globe"></span><span id="language-name">English</span><span class="locale-caret" aria-hidden="true"></span>
+          </button>
+          <div class="locale-options" id="language-options" hidden>
+            <button type="button" data-language="fa"><bdi lang="fa">فارسی</bdi><span data-icon="check"></span></button>
+            <button type="button" data-language="en"><bdi lang="en">English</bdi><span data-icon="check"></span></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="intro">
+      <div class="intro-copy">
+      <h1 data-t="headline">A new layout for <em>your room.</em></h1>
+      <p data-t="tagline">Rearrange your room with the furniture you already own.</p>
+      <div class="intro-links">
+        <button class="start-link" id="start-photo-design" type="button" disabled><span data-icon="image"></span><span data-t="designMyPhoto">Design with my room photo</span></button>
+        <a class="compare-link" id="start-planning" href="#workspace" data-t="startPlanning">Plan my room</a>
+        <a class="compare-link" id="see-layouts" href="#results-heading" data-t="seeLayouts">View layouts</a>
+      </div>
+      </div>
+      <div class="intro-media">
+      <div id="hero-comparison"></div>
+      <figure class="room-gallery" data-angle="0" hidden>
+        <img class="gallery-image" src="assets/sample-bedroom.jpg" loading="lazy" width="1254" height="1254" alt="A sunlit bedroom with a desk beside the window and a wooden wardrobe by the bed.">
+        <figcaption class="gallery-caption"><span class="gallery-title"><span data-icon="image"></span><span data-t="sampleRoom">Sample bedroom</span></span>
+          <span class="gallery-angles" role="group">
+            <button type="button" data-gallery-angle="0" aria-pressed="true">1</button>
+            <button type="button" data-gallery-angle="1" aria-pressed="false">2</button>
+          </span>
+        </figcaption>
+      </figure>
+      <div class="media-switch">
+        <button type="button" id="show-comparison" aria-pressed="true" data-t="beforeAfter">Before / after</button>
+        <button type="button" id="show-gallery" aria-pressed="false" data-t="bedroomViews">Bedroom views</button>
+        <button type="button" id="sample-tour" data-t="sampleTour" disabled>Tour the sample in 360°</button>
+      </div>
+      </div>
+    </section>
+
+    <div id="workspace" class="workspace" tabindex="-1">
+      <aside class="settings" aria-label="Room settings">
+        <div class="settings-inner">
+          <div class="project-controls">
+            <h2 id="project-label" tabindex="-1"></h2>
+            <button type="button" id="personal-button" class="button button-quiet" data-t="myRoom" disabled>My room</button>
+            <button type="button" id="undo" class="button button-quiet" data-t="undo" hidden>Undo</button>
+            <p id="project-status" role="status"></p>
+          </div>
+          <section class="dimensions-section" aria-labelledby="dimensions-heading">
+            <div class="section-heading">
+              <span class="section-icon" data-icon="ruler"></span>
+              <div><h2 id="dimensions-heading" data-t="dimensions">Room dimensions</h2><p data-t="dimensionsHelp">Measure from wall to wall.</p></div>
+            </div>
+            <div class="form-pair">
+              <label><span data-t="width">Width</span><span class="field"><input id="room-width" type="text" value="420" inputmode="numeric"><span data-t="cm">cm</span></span></label>
+              <label><span data-t="depth">Depth</span><span class="field"><input id="room-depth" type="text" value="360" inputmode="numeric"><span data-t="cm">cm</span></span></label>
+            </div>
+            <details class="opening-details">
+              <summary><span data-t="openingDetails">Door and window</span><small id="opening-summary"></small></summary>
+              <button type="button" class="text-button room-detail" id="openings-button"><span data-icon="door"></span><span data-t="openings">Edit door &amp; window</span></button>
+            </details>
+            <p id="dimensions-message" role="status"></p>
+          </section>
+          <section class="settings-section" aria-labelledby="furniture-heading">
+            <div class="section-heading">
+              <span class="section-icon" data-icon="bed"></span>
+              <div><h2 id="furniture-heading" data-t="furniture">Your furniture</h2><p id="furniture-help" data-t="furnitureHelp">Add each piece you want in your layout.</p></div>
+            </div>
+            <div id="inventory" class="inventory"></div>
+            <button type="button" class="button button-quiet add-button" id="add-item"><span data-icon="plus"></span><span data-t="add">Add furniture</span></button>
+          </section>
+          <div class="settings-actions">
+            <button id="generate" class="button button-primary" type="button" disabled><span data-icon="spark"></span><span data-t="generate">See suggested layouts</span><span class="push" data-icon="arrow"></span></button>
+            <p id="form-message" role="status"></p>
+          </div>
+          <details class="settings-section" id="goal-settings">
+            <summary><span data-t="goals">Layout preferences</span><small data-t="optional">Optional</small></summary>
+            <div class="goals">
+              <label><input id="goal-light" type="checkbox" checked><span data-t="goalLight">Desk closer to the window</span></label>
+              <label><input id="goal-space" type="checkbox" checked><span data-t="goalSpace">More open space in the middle</span></label>
+            </div>
+          </details>
+          <details class="settings-section" id="photo-settings">
+            <summary><span data-t="photos">Room photos</span><small data-t="optional">Optional</small></summary>
+            <div class="photo-pickers" id="photo-pickers"></div>
+            <p class="privacy"><span data-icon="shield"></span><span data-t="privacy">Photos and designs are saved on this device. The image editing service receives your photo when you generate a design, or the selected design when you create a panorama.</span></p>
+            <p id="photo-message" role="status"></p>
+            <button type="button" class="button button-quiet remove-local" id="delete-project" data-t="deleteProject" hidden>Delete local project</button>
+          </details>
+        </div>
+      </aside>
+
+      <section class="results" aria-labelledby="results-heading">
+        <div class="results-header">
+          <div>
+            <h2 id="results-heading" tabindex="-1" data-t="layouts">Suggested layouts</h2>
+            <p id="result-summary"></p>
+          </div>
+          <div class="view-switch" role="group" aria-label="Result view">
+            <button id="plan-tab" type="button" aria-pressed="true"><span data-icon="grid"></span><span data-t="plans">Floor plans</span></button>
+            <button id="three-tab" type="button" aria-pressed="false"><span data-icon="layers"></span><span data-t="threeD">3D view</span></button>
+            <button id="photo-tab" type="button" aria-pressed="false"><span data-icon="image"></span><span data-t="overlay">Photo overlay</span></button>
+            <button id="design-tab" type="button" aria-pressed="false"><span data-icon="spark"></span><span data-t="photoDesign">Design with photo</span></button>
+          </div>
+        </div>
+        <div id="results-content"></div>
+        <div id="design-content" hidden></div>
+      </section>
+    </div>
+    <footer>
+      <span class="wordmark" lang="en" dir="ltr">seta<span class="wordmark-room">r<span class="wordmark-pair">oo</span>m</span></span>
+      <a href="./fa/index.html" lang="fa" dir="rtl">معرفی فارسی</a>
+      <span data-t="footer">Plan before you move.</span>
+      <button type="button" class="button button-quiet" data-install-app data-t="installApp" hidden>Install app</button>
+    </footer>
+  </main>
+  <section id="print-plan" hidden></section>
+
+  <dialog id="editor" aria-labelledby="editor-title">
+    <form id="editor-form">
+      <div class="dialog-header"><h2 id="editor-title"></h2><button class="icon-button" id="close-editor" type="button" aria-label="Close"><span data-icon="close"></span></button></div>
+      <div id="editor-fields"></div>
+      <p id="editor-error" role="alert" hidden></p>
+      <div class="dialog-actions"><button class="button button-quiet danger" id="remove-furniture" type="button" data-t="remove" hidden>Remove</button><button class="button button-primary" id="save-editor" type="submit" data-t="save">Save changes</button></div>
+    </form>
+  </dialog>
+  <dialog id="photo-editor" aria-labelledby="photo-editor-title">
+    <div class="dialog-header"><h2 id="photo-editor-title" data-t="align">Align room photo</h2><button class="icon-button" id="close-photo-editor" type="button" aria-label="Close"><span data-icon="close"></span></button></div>
+    <p class="photo-guide" data-t="alignGuide">Select the floor corners in the same A → B → C → D order as the plan. Use a photo where you can locate all four corners.</p>
+    <p id="keyboard-alignment" class="photo-guide" data-t="alignKeyboard">With the keyboard, use the arrow keys to move the marker and Enter to place it.</p>
+    <div class="alignment">
+      <div id="alignment-photo"></div>
+      <div id="alignment-map"></div>
+    </div>
+    <p id="alignment-status" role="status"></p>
+    <div class="dialog-actions">
+      <button class="button button-quiet" id="reset-alignment" type="button" data-t="resetPoints">Reset points</button>
+      <button class="button button-primary" id="save-alignment" type="button" data-t="apply" disabled>Apply overlay</button>
+    </div>
+  </dialog>
+  <dialog id="delete-dialog" aria-labelledby="delete-title" aria-describedby="delete-description">
+    <div class="dialog-header"><h2 id="delete-title"></h2></div>
+    <p id="delete-description" class="photo-guide"></p>
+    <p id="delete-error" role="alert"></p>
+    <div class="dialog-actions">
+      <button type="button" class="button button-quiet" id="cancel-delete" data-t="cancel" autofocus>Cancel</button>
+      <button type="button" class="button button-quiet remove-local" id="confirm-delete" data-t="remove">Remove</button>
+    </div>
+  </dialog>
+</body>
+</html>
